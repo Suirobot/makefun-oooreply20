@@ -21,6 +21,8 @@ def validate(text: str) -> str:
         raise ValueError(f"entry is {len(text)} chars, limit {MAX_CHARS}")
     if not text.strip():
         raise ValueError("entry must not be empty")
+    if text != text.strip():
+        raise ValueError("entry must not have surrounding whitespace")
     return text
 
 
